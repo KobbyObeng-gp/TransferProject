@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="card">
+
+  <h1>Football Transfer Fee Estimator</h1>
+
+  <p class="lead">
+
+    Estimate a player’s market value using performance, age, league, contract length and potential.
+
+  </p>
+
+
+
+  <h2>Get started</h2>
+
+  <p>
+
+    To use the estimator, please create an account or log in.
+
+  </p>
+
+
+
+  <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:8px;">
+
+    {% url
+
+      <button type="button">Sign Up</button>
+
+
+    {% url
+
+      <button type="button">Log In</button>
+
+
+  </div>
+
+</section>
+
+
+
+<section class="card">
+
+  <h2>How it works</h2>
+
+  <ol>
+
+    <li>Sign up or log in</li>
+
+    <li>Go to the Estimator page</li>
+
+    <li>Enter player details and get a transfer fee estimate</li>
+
+  </ol>
+
+</section>
+
+{% endblock %}
+

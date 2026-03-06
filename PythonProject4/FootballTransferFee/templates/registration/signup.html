@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% load static %}
+{% block content %}
+
+<section class="card">
+
+    <h1>Create an Account</h1>
+
+    <p class="lead">
+
+        Sign up to access the football transfer fee estimator.
+
+    </p>
+
+
+
+    <form method="post">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+
+
+        <button type="submit">Create Account</button>
+
+    </form>
+
+
+
+    <p style="margin-top: 12px;">
+
+        Already have an account?
+
+        {% url Log in here</a>
+
+    </p>
+
+</section>
+
+{% endblock %}
+

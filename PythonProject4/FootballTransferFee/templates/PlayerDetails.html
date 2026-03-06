@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block content %}
+
+<section class="card">
+
+    <h1>Estimate Transfer Fee</h1>
+
+    <p class="lead">
+
+        Enter the player’s details below to generate an estimated transfer fee.
+
+    </p>
+
+
+
+    <form method="post">
+
+        {% csrf_token %}
+
+
+
+        <div class="grid">
+
+            <div>
+
+                <label>Name</label>
+
+                <label>
+                    <input type="text" name="name" value="{{ prefill.name|default:'' }}" required>
+                </label>
+
+
+            </div>
+
+
+
+            <div>
+
+                <label>Age</label>
+
+                <label>
+                    <input type="number" name="age" value="{{ prefill.age|default:'' }}" min="16" max="45" required>
+                </label>
+
+            </div>
+
+
+
+            <div>
+
+                <label>League</label>
+
+                <label>
+                    <input type="text" name="league" value="{{ prefill.league|default:'' }}" required>
+                </label>
+
+            </div>
+
+
+
+            <div>
+
+                <label>Goals</label>
+
+                <label>
+                    <input type="number" name="goals" value="{{ prefill.goals|default:0 }}" min="0">
+                </label>
+
+            </div>
+
+
+
+            <div>
+
+                <label>Assists</label>
+
+                <label>
+                    <input type="number" name="assists" value="{{ prefill.assists|default:0 }}" min="0">
+                </label>
+
+            </div>
+
+
+
+            <div>
+
+                <label>Matches Played</label>
+
+                <label>
+                    <input type="number" name="matches_played" value="{{ prefill.matches_played|default:0 }}" min="0">
+                </label>
+
+            </div>
+
+
+
+            <div>
+
+                <label>Previous Transfer Fee (£m)</label>
+
+                <label>
+                    <input type="number" step="0.1" name="previous_transfer_fee_m"
+
+                           value="{{ prefill.previous_transfer_fee_m|default:'' }}">
+                </label>
+
+            </div>
+
+
+
+            <div>
+
+                <label>Contract Years Remaining</label>
+
+                <label>
+                    <input type="number" step="0.1" name="contract_years_remaining"
+
+                           value="{{ prefill.contract_years_remaining|default:1 }}">
+                </label>
+
+            </div>
+
+
+
+            <div>
+
+                <label>Potential (0–1)</label>
+
+                <label>
+                    <input type="number" step="0.1" min="0" max="1" name="potential_score"
+
+                           value="{{ prefill.potential_score|default:0.5 }}">
+                </label>
+
+            </div>
+
+        </div>
+
+
+
+        <button type="submit">Estimate Fee</button>
+
+    </form>
+
+</section>
+
+
+
+{% if fee %}
+
+<section class="card">
+
+    <h2>Estimated Transfer Fee</h2>
+
+    <p><strong>£{{ fee }} million</strong></p>
+
+
+
+    {% if stats %}
+
+        <h3>Inputs Used</h3>
+
+        <ul class="clean">
+
+            <li>Name: {{ stats.name }}</li>
+
+            <li>Age: {{ stats.age }}</li>
+
+            <li>League: {{ stats.league }}</li>
+
+            <li>Goals: {{ stats.goals }}</li>
+
+            <li>Assists: {{ stats.assists }}</li>
+
+            <li>Matches: {{ stats.matches_played }}</li>
+
+        </ul>
+
+    {% endif %}
+
+</section>
+
+{% endif %}
+
+{% endblock %}

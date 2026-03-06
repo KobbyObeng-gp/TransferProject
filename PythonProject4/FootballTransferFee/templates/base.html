@@ -1,0 +1,81 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    {% load static %}
+  <meta charset="utf-8" />
+
+    <link href="{% static 'css/style.css' %}" rel="stylesheet" />
+  <title>Football Transfer Fee Estimator</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+  {% static
+
+</head>
+
+<body>
+
+<nav class="nav">
+
+ <a> {% url FTSE</a>
+
+  <div class="nav__links">
+
+      <a>{% url Home</a>
+
+   <a> {% url Estimator</a>
+
+    {% if user.is_authenticated %}
+
+     <a> {% url Logout</a>
+
+    <a> {% else %}</a>
+
+      <a>{% url Login</a>
+
+     <a> {% url Sign Up</a>
+
+    {% endif %}
+
+  </div>
+
+</nav>
+
+
+
+<main class="container">
+
+  {% if messages %}
+
+    <ul class="messages">
+
+      {% for m in messages %}
+
+        <li class="msg {{ m.tags }}">{{ m }}</li>
+
+      {% endfor %}
+
+    </ul>
+
+  {% endif %}
+
+
+
+  {% block content %}{% endblock %}
+
+</main>
+
+
+
+<footer class="footer">© {% now "Y" %} Football Transfer Fee Estimator</footer>
+
+
+
+</body>
+
+</html>
